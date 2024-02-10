@@ -3,7 +3,7 @@ import pandas as pd
 import yfinance as yf
 
 # Get daily stock price
-def get_price(Start:str, End:str, Ticker):
+def get_price(Start, End, Ticker):
     """
     Fetch daily adjusted closing prices of a stock from Yahoo Finance.
 
@@ -192,3 +192,31 @@ def main(ticker, start, end, df_paths, col_names, save_path):
     df_results = pd.DataFrame(results, index=metrics)
     df_results.to_csv(save_path)
     print(df_results)
+
+
+if __name__ == '__main__':
+    ticker = 'TSLA'
+    start_time = '2022-10-06'
+    end_time = '2023-04-10'
+    
+    df_paths = {
+        'FinMe': '/Users/yuechenjiang/Desktop/CatMemo/result/Tsla-new-full.csv',
+        'Park': '/Users/yuechenjiang/Desktop/CatMemo/result/action_df_tsla_park_v2.csv',
+        'FinGPT': '/Users/yuechenjiang/Desktop/CatMemo/BenchMark/fingpt/tsla_curie.csv',
+        'A2C': '/Users/yuechenjiang/Desktop/CatMemo/result/TSLA_A2C_summary_data_seed2_full.csv',
+        'PPO': '/Users/yuechenjiang/Desktop/CatMemo/result/TSLA_PPO_summary_data_seed1_full.csv',
+        'DQN': '/Users/yuechenjiang/Desktop/CatMemo/result/TSLA_DQN_summary_data_seed1_full.csv'
+    }
+
+    col_names = {
+        'FinMe': ['date', 'direction'],
+        'Park': ['date', 'direction'],
+        'FinGPT': ['dates', 'actions'],
+        'A2C': ['date', 'action'],
+        'PPO': ['date', 'action'],
+        'DQN': ['date', 'action']
+    }
+
+    save_path = '/Users/yuechenjiang/Desktop/CatMemo/Final_result/metrics/TSLA.csv'
+    
+    main(ticker, start_time, end_time, df_paths, col_names, save_path)
